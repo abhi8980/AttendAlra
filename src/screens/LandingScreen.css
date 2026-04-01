@@ -1,0 +1,236 @@
+.landing {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── NAV ── */
+.landing-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  border-bottom: var(--border-2);
+  background: var(--paper);
+  position: relative; z-index: 10;
+}
+.landing-logo {
+  font-family: var(--font-display);
+  font-size: 26px; letter-spacing: 0.06em;
+  display: flex; align-items: center; gap: 10px;
+}
+.landing-logo-dot {
+  width: 14px; height: 14px;
+}
+.landing-nav-right { display: flex; align-items: center; gap: 16px; }
+.landing-version {
+  font-family: var(--font-mono); font-size: 10px;
+  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid-gray);
+}
+
+/* ── HERO GRID ── */
+.landing-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 180px);
+  position: relative; z-index: 2;
+}
+
+/* LEFT */
+.landing-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--sp-12) var(--sp-12) var(--sp-12) 48px;
+  position: relative;
+}
+.landing-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px;
+  border: var(--border-2);
+  background: var(--acid);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 24px;
+  width: fit-content;
+}
+.eyebrow-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--coral); border: 2px solid var(--ink);
+  animation: blink 1.2s ease-in-out infinite;
+}
+.landing-title {
+  font-family: var(--font-display);
+  font-size: clamp(68px, 7.5vw, 100px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.title-solid    { display: block; color: var(--ink); }
+.title-fill     { display: block; color: var(--teal-deep); -webkit-text-stroke: 2px var(--ink); }
+.title-outline  { display: block; color: transparent; -webkit-text-stroke: 3px var(--ink); }
+
+.landing-desc {
+  font-size: 14px; line-height: 1.7; color: #444;
+  max-width: 400px;
+  margin-bottom: 36px;
+  border-left: 4px solid var(--teal-deep);
+  padding-left: 16px;
+}
+.landing-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.landing-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* RIGHT */
+.landing-right {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--sp-12);
+  border-left: var(--border-2);
+  background: var(--off-white);
+  gap: 20px;
+  position: relative;
+}
+.landing-badge {
+  position: absolute; top: 32px; right: -10px;
+  transform: rotate(10deg);
+  padding: 10px 18px;
+  background: var(--coral); color: var(--off-white);
+  border: var(--border-2);
+  box-shadow: var(--shadow);
+  font-family: var(--font-display); font-size: 16px; letter-spacing: 0.06em;
+  text-transform: uppercase; z-index: 5;
+}
+
+/* Floating rings decoration */
+.landing-rings {
+  position: absolute; top: -60px; right: 40px;
+  width: 280px; height: 280px;
+  pointer-events: none; z-index: 0;
+}
+.l-ring {
+  position: absolute; border-radius: 50%; border: 2px solid var(--teal-deep);
+  opacity: 0.2;
+}
+.l-ring-1 { inset: 0; animation: spin-ring 22s linear infinite; }
+.l-ring-2 { inset: 40px; border-style: dashed; animation: spin-ring 15s linear infinite reverse; opacity: 0.15; }
+.l-ring-3 { inset: 90px; animation: spin-ring 9s linear infinite; opacity: 0.25; }
+
+/* Role portal cards */
+.portal-card {
+  padding: 24px;
+  border: var(--border-2);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s;
+  position: relative; overflow: hidden;
+}
+.portal-card::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; }
+.portal-student { background: var(--teal-light); }
+.portal-student::before { background: var(--teal-deep); }
+.portal-teacher { background: var(--acid); }
+.portal-teacher::before { background: var(--coral); }
+.portal-card:hover { transform: translate(-4px,-4px); box-shadow: var(--shadow-lg); }
+.portal-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+.portal-title { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px; }
+.portal-desc { font-size: 12px; color: #555; line-height: 1.6; }
+.portal-arrow { position: absolute; top: 18px; right: 18px; font-size: 20px; font-weight: 700; transition: transform 0.2s; }
+.portal-card:hover .portal-arrow { transform: translate(3px,-3px); }
+
+/* Hotspot banner */
+.landing-hs {
+  padding: 14px 18px;
+  border: var(--border-2);
+  background: var(--teal-light);
+  display: flex; gap: 12px; align-items: center;
+}
+.landing-hs-icon { font-size: 20px; }
+.landing-hs-title { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.landing-hs-sub { font-size: 11px; color: #555; margin-top: 2px; }
+
+/* ── STATS STRIP ── */
+.landing-stats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border-top: var(--border-2);
+  position: relative; z-index: 2;
+}
+.landing-stat {
+  padding: 18px 24px;
+  border-right: var(--border-2);
+  background: var(--paper);
+}
+.landing-stat:last-child { border-right: none; }
+.landing-stat-val { font-family: var(--font-display); font-size: 32px; }
+.landing-stat-lbl { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid-gray); margin-top: 2px; }
+
+/* ════════════════════════════════════════
+   RESPONSIVE — LandingScreen
+   ════════════════════════════════════════ */
+
+/* ── 1024px: compress hero ── */
+@media (max-width: 1024px) {
+  .landing-nav    { padding: 14px 28px; }
+  .landing-left   { padding: var(--sp-8, 32px) var(--sp-8, 32px) var(--sp-8, 32px) 28px; }
+  .landing-right  { padding: var(--sp-8, 32px); }
+  .landing-title  { font-size: clamp(52px, 6vw, 80px); }
+  .landing-stats  { grid-template-columns: repeat(2, 1fr); }
+  .landing-stat:last-child { border-right: none; }
+}
+
+/* ── 860px: stack hero vertically ── */
+@media (max-width: 860px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+  .landing-left {
+    padding: 40px 28px 32px;
+    border-bottom: var(--border-2);
+  }
+  .landing-right {
+    border-left: none;
+    padding: 28px;
+  }
+  .landing-badge { display: none; }
+  .landing-rings { display: none; }
+  .landing-desc  { max-width: 100%; }
+  .landing-title { font-size: clamp(48px, 8vw, 72px); }
+
+  .landing-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── 640px: mobile ── */
+@media (max-width: 640px) {
+  .landing-nav    { padding: 12px 16px; }
+  .landing-logo   { font-size: 20px; }
+  .landing-version { display: none; }
+  .landing-nav-right > *:not(:last-child) { display: none; }
+
+  .landing-left  { padding: 28px 16px 24px; }
+  .landing-right { padding: 20px 16px; }
+
+  .landing-title {
+    font-size: clamp(40px, 11vw, 60px);
+    margin-bottom: 18px;
+  }
+  .landing-eyebrow { font-size: 9px; }
+  .landing-desc   { font-size: 13px; margin-bottom: 24px; }
+  .landing-cta    { flex-direction: column; }
+  .landing-chips  { gap: 6px; }
+
+  /* Portal cards stack */
+  .portal-card  { padding: 18px 16px; }
+  .portal-title { font-size: 22px; }
+
+  /* Stats strip: 2×2 */
+  .landing-stats { grid-template-columns: 1fr 1fr; }
+  .landing-stat  { padding: 14px 16px; }
+  .landing-stat-val { font-size: 26px; }
+
+  /* Hotspot */
+  .landing-hs { padding: 12px 14px; }
+}
+
+/* ── 400px ── */
+@media (max-width: 400px) {
+  .landing-title { font-size: clamp(34px, 12vw, 48px); }
+  .landing-stats { grid-template-columns: 1fr; }
+  .landing-stat  { border-right: none; border-bottom: var(--border-2); }
+  .landing-stat:last-child { border-bottom: none; }
+}

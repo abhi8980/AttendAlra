@@ -1,0 +1,56 @@
+:root {
+  /* ── BRAND PALETTE ── */
+  --teal-deep:    #8DBCC7;
+  --teal-mid:     #A4CCD9;
+  --teal-light:   #C4E1E6;
+  --mint:         #EBFFD8;
+
+  /* ── NEO-BRUTALIST ACCENTS ── */
+  --acid:         #F5FF47;
+  --coral:        #FF5C3A;
+  --lime:         #BFFF00;
+  --ink:          #0A0A0A;
+  --off-white:    #F7F4EE;
+  --paper:        #FFFEF5;
+  --mid-gray:     #666666;
+  --light-gray:   #DDDDDD;
+
+  /* ── SEMANTIC ── */
+  --clr-present:  var(--lime);
+  --clr-absent:   var(--coral);
+  --clr-late:     var(--acid);
+  --clr-online:   var(--teal-light);
+
+  /* ── TYPOGRAPHY ── */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'DM Mono', monospace;
+
+  /* ── BORDERS ── */
+  --border:       3px solid var(--ink);
+  --border-2:     2px solid var(--ink);
+  --border-thick: 5px solid var(--ink);
+
+  /* ── SHADOWS ── */
+  --shadow-sm:    3px 3px 0px var(--ink);
+  --shadow:       6px 6px 0px var(--ink);
+  --shadow-lg:    10px 10px 0px var(--ink);
+  --shadow-acid:  6px 6px 0px var(--acid);
+  --shadow-coral: 6px 6px 0px var(--coral);
+  --shadow-teal:  6px 6px 0px var(--teal-deep);
+
+  /* ── SPACING ── */
+  --sp-1:  4px;   --sp-2:  8px;   --sp-3:  12px;
+  --sp-4:  16px;  --sp-5:  20px;  --sp-6:  24px;
+  --sp-8:  32px;  --sp-10: 40px;  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ── RADIUS ── */
+  --r-none: 0px;
+  --r-sm:   2px;
+
+  /* ── EASING ── */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-std:  cubic-bezier(0.4, 0, 0.2, 1);
+}

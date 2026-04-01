@@ -1,0 +1,101 @@
+/*
+ * QRScannerPanel.responsive.css
+ * ══════════════════════════════════════════════════
+ * QRScannerPanel uses inline JS style objects which
+ * can't be overridden by media queries directly.
+ *
+ * USAGE:  Import this file in your root CSS or index.css:
+ *           @import './QRScannerPanel.responsive.css';
+ *         AND add  className="qrsp-panel"  to the top-level
+ *         <div> in QRScannerPanel, then rename the relevant
+ *         inline styles below to CSS classes.
+ *
+ * Alternatively, the simplest integration is to add the
+ * class names shown below to each JSX element and move
+ * inline styles here — the component already works fine
+ * at ≥480px because the panel uses flexWrap:"wrap".
+ *
+ * These rules handle the two edge cases:
+ *   1. The camera viewport shrinks below 240px on phones
+ *   2. The controls column wraps under the camera on narrow screens
+ * ══════════════════════════════════════════════════
+ */
+
+/* ── Wrapper (add className="qrsp-panel" to top div) ── */
+.qrsp-panel {
+  display: flex;
+  gap: 20px;
+  border: 2px solid #0d0d0d;
+  background: #fff;
+  padding: 20px;
+  margin-top: 14px;
+  box-shadow: 3px 3px 0 #0d0d0d;
+  flex-wrap: wrap;
+}
+
+/* Camera area */
+.qrsp-camera-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Viewport box */
+.qrsp-viewport {
+  width: 240px;
+  height: 240px;
+  border: 2px solid #0d0d0d;
+  background: #111;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s;
+}
+
+/* Controls column */
+.qrsp-controls {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── 480px: camera shrinks, controls go full width ── */
+@media (max-width: 480px) {
+  .qrsp-panel {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .qrsp-camera-wrap {
+    width: 100%;
+    align-items: center;
+  }
+
+  .qrsp-viewport {
+    width: min(220px, calc(100vw - 60px));
+    height: min(220px, calc(100vw - 60px));
+  }
+
+  .qrsp-controls {
+    min-width: 100%;
+  }
+}
+
+/* ── 360px: very small phones ── */
+@media (max-width: 360px) {
+  .qrsp-viewport {
+    width: calc(100vw - 44px);
+    height: calc(100vw - 44px);
+  }
+
+  .qrsp-panel {
+    padding: 10px;
+    margin-top: 10px;
+  }
+}

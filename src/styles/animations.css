@@ -1,0 +1,148 @@
+/* ══════════════════════════════════════════
+   ATTNDX — ANIMATION SYSTEM
+   Neo-Brutalist Motion Language
+══════════════════════════════════════════ */
+
+/* ── ENTRY ── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scale-up {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes stamp {
+  0%   { opacity: 0; transform: scale(1.8) rotate(-8deg); }
+  55%  { opacity: 1; transform: scale(0.96) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* ── SCAN / HUD ── */
+@keyframes scan-v {
+  0%   { top: -2px; opacity: 1; }
+  88%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes scan-h {
+  0%   { left: -2px; opacity: 1; }
+  88%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* ── LOOP / AMBIENT ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes blink-slow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+@keyframes count-up {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: var(--shadow); }
+  50%       { box-shadow: var(--shadow-lg); }
+}
+@keyframes border-march {
+  0%   { background-position: 0 0, 100% 0, 100% 100%, 0 100%; }
+  100% { background-position: 100% 0, 100% 100%, 0 100%, 0 0; }
+}
+@keyframes radar {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes hex-pop {
+  from { opacity: 0; transform: scale(0) rotate(30deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes type-cursor {
+  0%, 100% { border-right-color: var(--ink); }
+  50%       { border-right-color: transparent; }
+}
+@keyframes ripple {
+  from { transform: scale(0); opacity: 0.3; }
+  to   { transform: scale(4); opacity: 0; }
+}
+@keyframes slide-up-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes roll-in {
+  from { opacity: 0; transform: translateY(100%) rotateX(-90deg); }
+  to   { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+@keyframes ping {
+  0%   { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+/* ── UTILITY CLASSES ── */
+.au-fade   { animation: fade-in    0.35s ease both; }
+.au-up     { animation: slide-up   0.5s var(--ease-out) both; }
+.au-down   { animation: slide-down 0.5s var(--ease-out) both; }
+.au-right  { animation: slide-right 0.5s var(--ease-out) both; }
+.au-left   { animation: slide-left  0.5s var(--ease-out) both; }
+.au-scale  { animation: scale-up   0.4s var(--ease-snap) both; }
+.au-stamp  { animation: stamp      0.5s var(--ease-snap) both; }
+.au-shake  { animation: shake      0.4s ease both; }
+.au-float  { animation: float      4s ease-in-out infinite; }
+.au-blink  { animation: blink      1s ease-in-out infinite; }
+.au-blink-slow { animation: blink-slow 2s ease-in-out infinite; }
+.au-spin   { animation: spin-ring  3s linear infinite; }
+.au-ping   { animation: ping       1.2s ease-out infinite; }
+
+/* ── DELAY SYSTEM ── */
+.d-1 { animation-delay: 0.08s; }
+.d-2 { animation-delay: 0.16s; }
+.d-3 { animation-delay: 0.24s; }
+.d-4 { animation-delay: 0.32s; }
+.d-5 { animation-delay: 0.40s; }
+.d-6 { animation-delay: 0.52s; }
+.d-7 { animation-delay: 0.64s; }
+.d-8 { animation-delay: 0.76s; }
